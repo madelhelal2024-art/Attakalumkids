@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c303b">
+<title>التكلّم | العرض التفاعلي</title>
+<link rel="stylesheet" href="style.css">
+<script src="deck.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="shell">
+<header class="topbar">
+  <button class="brand" id="home" aria-label="الصفحة الأولى"><span class="mark">ت</span><span><strong>التكلّم</strong><small>السلسلة الصوتية للأطفال</small></span></button>
+  <div class="header-title"><span id="section-name">العرض التفاعلي</span><b id="slide-title"></b></div>
+  <nav class="head-actions" aria-label="خيارات العرض">
+    <button id="overview" class="tool"><span aria-hidden="true">▦</span> <span>الشرائح</span></button>
+    <button id="levels" class="tool"><span aria-hidden="true">◈</span> <span>المستويات</span></button>
+    <button id="full" class="tool primary" aria-label="ملء الشاشة"><span aria-hidden="true">⛶</span> <span>ملء الشاشة</span></button>
+  </nav>
+</header>
+<main id="main">
+ <section id="presenter" aria-label="شاشة العرض">
+    <div id="stage-wrap"><div id="stage" tabindex="-1" aria-label="الشريحة"><img id="slide-image" alt="" draggable="false"><div id="hotspots"></div></div></div>
+    <div class="controls">
+      <div class="nav-buttons"><button id="prev" class="nav-button" aria-label="الشريحة السابقة"><span aria-hidden="true">→</span><span>السابق</span></button><button id="return" class="nav-button light" aria-label="العودة إلى آخر شريحة"><span aria-hidden="true">↶</span><span>رجوع</span></button><button id="next" class="nav-button primary" aria-label="الشريحة التالية"><span>التالي</span><span aria-hidden="true">←</span></button></div>
+      <div class="progress"><span id="page-counter"></span><div class="track"><div id="bar"></div></div></div>
+      <div class="additional"><button id="show-targets" class="tool" aria-pressed="false" title="إبراز مناطق الضغط"><span aria-hidden="true">◎</span><span>مناطق الضغط</span></button><button id="zoom-page" class="tool" title="تكبير الشريحة"><span aria-hidden="true">＋</span><span>تكبير</span></button><button id="notes-btn" class="tool" aria-expanded="false" title="ملاحظات العرض"><span aria-hidden="true">☰</span><span>ملاحظات</span></button></div>
+    </div>
+    <div id="audio-panel" hidden><div class="audio-label"><strong id="audio-title"></strong><span id="audio-message" role="status"></span></div><audio id="audio" controls preload="none"></audio><button id="stop-audio" class="tool" aria-label="إغلاق الصوت">✕</button></div>
+ </section>
+ <section id="quick-actions" aria-label="عناصر الشريحة التفاعلية"><div class="quick-heading"><span class="live-dot"></span> عناصر تفاعلية <span class="quick-hint">اضغط على الشريحة أو اختر من هنا</span></div><div id="actions"></div></section>
+</main>
+</div>
+<dialog id="overview-dialog"><header class="dialog-head"><div><small>التكلّم</small><h2>انتقل في العرض</h2></div><button class="close" data-close="overview-dialog" aria-label="إغلاق">✕</button></header><div id="catalog"></div></dialog>
+<dialog id="notes-dialog"><header class="dialog-head"><div><small>ملاحظات المتحدّث</small><h2 id="notes-title"></h2></div><button class="close" data-close="notes-dialog" aria-label="إغلاق">✕</button></header><div id="notes-content"></div></dialog>
+<dialog id="zoom-dialog"><header class="dialog-head"><div><h2 id="zoom-title"></h2></div><button class="close" data-close="zoom-dialog" aria-label="إغلاق">✕</button></header><div id="zoom-scroll"><img id="zoom-image" alt=""></div><div class="zoom-footer"><button id="zoom-in" class="tool">＋ تكبير</button><button id="zoom-out" class="tool">− تصغير</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
