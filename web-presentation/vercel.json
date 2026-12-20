@@ -1,0 +1,1 @@
+{"cleanUrls":true,"trailingSlash":false,"headers":[{"source":"/slides/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]},{"source":"/media/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}]}
