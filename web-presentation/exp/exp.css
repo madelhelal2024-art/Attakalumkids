@@ -418,3 +418,38 @@ body[data-world=island] .xworlds [data-w=island] b,body[data-world=farm] .xworld
 .mk.ask{right:auto;left:16%;top:74%}
 .mk.pics .pc{width:auto;position:relative;top:auto;left:auto;right:auto;bottom:auto}
 .wbpage{top:-4%;left:-3vw;width:clamp(120px,10vw,170px)}
+html,body{overflow-x:clip}
+.xs{overflow-x:clip}
+@media (max-width:900px){
+  .hero-parrot{width:70px;top:74px;right:4%}
+  .hero-line span{font-size:18px}
+  .wbpage{display:none}
+  .why-head h2{font-size:34px}
+  .why-p{font-size:15px;padding:8px 14px}
+  .magic{flex-direction:row}.mk.kid{width:110px}.mk.snd,.mk.ltr{width:90px}
+  .mk.pics{width:100%;grid-template-columns:repeat(2,1fr)}.mk.pics .pc:nth-child(2),.mk.pics .pc:nth-child(4){margin-top:0}
+  .mk.ask{font-size:16px}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:30px}
+  .sign{width:auto;padding:10px}.sign img{height:70px}.sign b{font-size:38px}.sign em{font-size:14px}
+  .actrow{grid-template-columns:repeat(2,1fr)}
+  .bn{font-size:54px;white-space:nowrap;padding:4px 20px 8px}
+  .fr-text{max-width:100%}
+  .wintro{top:70px;gap:6px}.wintro h2{font-size:20px}.wintro p{font-size:12px}
+  .wp{padding-top:150px}.wp-info{padding:16px}.ob{flex-direction:column;gap:4px}
+  .units ol{grid-template-columns:1fr 1fr}
+  .ocols{display:none}
+  .orbit{overflow-x:visible}
+  .ogrid .orow,.orow.hd{grid-template-columns:64px repeat(4,1fr);gap:5px}
+  .orow b{font-size:12px;min-height:52px;border-radius:12px}.orow span{font-size:11px;min-height:52px;border-radius:12px;padding:4px}
+  .orow.hd i{font-size:11px}.orow span::after{display:none}
+  .ptabs button{font-size:13px;padding:8px 12px}
+  .plside{flex:none;width:100%}
+  .order{flex-direction:column;justify-content:flex-start;padding-top:74px}
+  .order-art{position:relative;width:100%;height:38vh;left:auto;-webkit-mask-image:none;mask-image:none}
+  .order-in{width:100%}
+  .ocontact{flex-direction:column}
+  .hbub{width:230px}
+  .divers{display:none}
+  .treasure{height:300px}.tb{width:120px}
+}
+@media (max-width:900px){.hero-parrot{display:none}.magic{min-height:420px}}
