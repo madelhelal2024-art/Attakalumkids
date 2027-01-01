@@ -11,12 +11,12 @@
   function start() {
     if (!intro || intro.classList.contains('leaving')) return;
     S() && (S().init(), S().ui.start()); intro.classList.add('leaving'); setTimeout(() => intro.remove(), 950);
-    if (window.Journey && !/[?&]nofilm/.test(location.search)) setTimeout(() => Journey.play(afterFilm, { cta: 'اكتشف السلسلة' }), 250); else afterFilm();
+    if (window.Journey && !/[?&]nofilm/.test(location.search)) setTimeout(() => Journey.play(afterFilm, { cta: 'مستويات السلسلة' }), 250); else afterFilm();
   }
   function afterFilm() { document.documentElement.scrollTop = 0; curAmb = ''; setAmb('island'); }
   $('#intro-start').addEventListener('click', start);
   document.addEventListener('keydown', e => { if (document.getElementById('intro') && !intro.classList.contains('leaving') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); start(); } });
-  $('#replay').addEventListener('click', () => { S() && S().init(); Journey.play(afterFilm, { cta: 'اكتشف السلسلة' }); });
+  $('#replay').addEventListener('click', () => { S() && S().init(); Journey.play(afterFilm, { cta: 'مستويات السلسلة' }); });
 
   /* in-page links (the page uses <base href="/">) */
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
@@ -53,12 +53,12 @@
     if (s.id === 'why') magicLoop();
   }
 
-  /* why: the sound becomes a sentence, step by step, on a loop */
+  /* jeem: sound -> letter -> the pictures that start with it, on a loop */
   const magic = $('#magic'); let mt = null;
   function magicLoop() {
-    if (reduce) { magic.className = 'magic s1 s2 s3 s4 s5 s6'; return; }
+    if (reduce) { magic.className = 'magic s1 s2 s3 s4 s5'; return; }
     let k = 0; clearInterval(mt);
-    const step = () => { k++; if (k > 7) { magic.className = 'magic'; k = 0; return; } magic.classList.add('s' + k); S() && S().ui && (k < 7) && S().ui.pop(); };
+    const step = () => { k++; if (k > 7) { magic.className = 'magic'; k = 0; return; } if (k <= 5) { magic.classList.add('s' + k); S() && S().ui && S().ui.pop(); } };
     step(); mt = setInterval(step, 1100);
   }
   let au = null;
@@ -70,6 +70,7 @@
     au.onended = au.onpause = () => { el && el.classList.remove('playing'); S() && S().duck(false); onEnd && onEnd(); };
   }
   $('.mk.snd').addEventListener('click', e => playClip('media/ja.mp3', e.currentTarget));
+  document.querySelectorAll('.pc').forEach(p => p.addEventListener('click', () => { S() && (S().init(), S().ui.boing()); p.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25) rotate(-8deg)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.2,1.6,.4,1)' }); }));
 
   /* hero: books react to the pointer */
   const hero = $('#hero');
@@ -102,6 +103,7 @@
   /* curriculum tabs */
   $$('.ptabs button').forEach(b => b.addEventListener('click', () => {
     $$('.ptabs button').forEach(x => x.classList.toggle('cur', x === b));
+    const sk = b.dataset.t === 'skills'; $('#p-kick').textContent = sk ? 'المهارات اللغوية الأربع' : 'منهج السلسلة الصوتية'; $('#p-title').textContent = sk ? 'كيف تتدرّج المهارات عبر المستويات؟' : 'أربعة مسارات تعليمية متكاملة';
     $$('.ogrid').forEach(g => { const on = g.dataset.t === b.dataset.t; g.hidden = !on; if (on) g.querySelectorAll('.orow').forEach(r => r.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: (+r.style.getPropertyValue('--r')) * 90, fill: 'backwards' })); });
     S() && S().ui.pop();
   }));
@@ -118,9 +120,9 @@
   function setStep(i, play) {
     const s = STEPS[i]; $$('.lstep').forEach((b, k) => b.classList.toggle('cur', k === i));
     Object.assign(focus.style, { right: 'auto', left: s.box[0] + '%', top: s.box[1] + '%', width: s.box[2] + '%', height: s.box[3] + '%' });
-    player.childNodes[1].textContent = ' ' + s.t + ': تسجيل الدرس ';
+    player.childNodes[1].textContent = ' ' + s.t + ' ';
     if (play) {
-      if (s.src.endsWith('.mp4')) { openEx({ img: 'scenes/ui-pg-jeem.webp', wide: 1, title: s.t, text: 'مشهد التدريب كما يظهر في المواد المرئية.', video: s.src }); return; }
+      if (s.src.endsWith('.mp4')) { openEx({ img: 'scenes/ui-pg-jeem.webp', wide: 1, meta: 'صوت حرف الجيم', title: s.t, text: '', video: s.src }); return; }
       playClip(s.src, player);
       const tick = () => { if (au && !au.paused && au.duration) { bar.style.background = `linear-gradient(90deg,var(--gold) ${au.currentTime / au.duration * 100}%,rgba(255,255,255,.3) 0)`; requestAnimationFrame(tick); } };
       setTimeout(tick, 200);
@@ -130,38 +132,36 @@
   $$('.lstep').forEach((b, i) => b.addEventListener('click', () => setStep(i, true)));
   player.style.cursor = 'pointer'; player.addEventListener('click', () => setStep(+$$('.lstep').findIndex(b => b.classList.contains('cur')), true));
 
-  /* activities: flip between real pages */
+  /* reviews: flip between real pages (texts as in the original file) */
   const PG = {
-    unitrev1: ['scenes/ui-pg-unitrev1.webp', 'مراجعة الوحدة الأولى: تدريبات تطبيقية على أصوات الوحدة.'],
-    story: ['scenes/ui-pg-story.webp', 'القصة المصوّرة: «هذا جرس» و«هذه خيمة».'],
-    dialogue: ['scenes/ui-pg-dialogue.webp', 'النشاط التفاعلي للوحدة الثانية.'],
-    search: ['scenes/ui-pg-search.webp', 'البحث في الصورة للوحدة الثانية.'],
-    review: ['scenes/ui-pg-review.webp', 'المراجعة العامة: الصفحتان.'],
-    song: ['scenes/ui-pg-song.webp', 'الأغنية الشاملة: في المزرعة.'],
-    game: ['scenes/ui-pg-game.webp', 'اللعبة التعليمية.'],
-    anthem: ['scenes/ui-pg-anthem.webp', 'أنشودة الحروف: خاتمة كتاب الطالب الأول.']
+    jeem: { img: 'scenes/ui-pg-jeem.webp', wide: 1, meta: 'كتاب الطالب • الوحدة الثانية • ص ٣٢ و٣٣', title: 'صوت حرف الجيم', sub: 'أستمع وأكرّر', text: '', audio: 'media/ja.mp3' },
+    unitrev: { img: 'scenes/ui-pg-unitrev.webp', meta: 'المستوى الأول • ص ٣٨', title: 'مراجعة الوحدة الثانية', sub: 'تدريبات تطبيقية', text: 'أيّ الصور تبدأ بالصوت نفسه؟ سمِّ كل صورة، ثم اكتب ما تسمعه.' },
+    story: { img: 'scenes/ui-pg-story.webp', meta: 'المستوى الأول • ص ٣٩', title: 'القصة المصوّرة', sub: 'هذا وهذه', text: 'أيّهما نقول عن الجرس وأيّهما عن الخيمة؟', video: 'media/story.mp4' },
+    dialogue: { img: 'scenes/ui-pg-dialogue.webp', meta: 'المستوى الأول • ص ٤٠', title: 'النشاط التفاعلي', sub: 'التعارف', text: 'مرحبًا، أنا هارون، وهذه لين. كيف تعرّف زميلك إلى صديقك؟' },
+    search: { img: 'scenes/ui-pg-search.webp', meta: 'المستوى الأول • ص ٤١', title: 'البحث في الصورة', sub: 'في مدينة الألعاب', text: 'أين الجرس؟ وأين الجمل؟ ابحث عن الصور الستّ، ثم سمِّها.' },
+    review: { img: 'scenes/ui-pg-review.webp', wide: 1, meta: 'المستوى الأول • ص ٤٢ و٤٣', title: 'المراجعة العامة', sub: 'المراجعة الأولى', text: 'أيّ صورتين تسمع اسميهما؟ ضع دائرة حولهما، ثم انطق اسم كل صورة واكتب حرفها.' },
+    song: { img: 'scenes/ui-pg-song.webp', meta: 'المستوى الأول • ص ٤٤', title: 'الأغنية الشاملة', sub: 'في المزرعة', text: 'ما الحيوانات التي تراها في المزرعة؟', video: 'media/song.mp4' },
+    game: { img: 'scenes/ui-pg-game.webp', meta: 'المستوى الأول • ص ٤٥', title: 'اللعبة التعليمية', sub: 'العب وأتعلّم', text: 'أدر المؤشّر وتقدّم بعدد الخطوات. على أيّ صورة وصلت؟ سمّها وانطق صوتها الأوّل.' },
+    anthem: { img: 'scenes/ui-pg-anthem.webp', wide: 1, meta: 'كتاب الطالب • جزيرة الحروف', title: 'أنشودة الحروف', sub: 'الحروف الهجائية', text: 'ابحث عن منطاد الجيم. ما الكلمة المصوّرة تحته؟' }
   };
-  const plImg = $('#pl-img'), plCap = $('#pl-cap');
-  function setPg(k) { const p = PG[k]; $$('.plb').forEach(b => b.classList.toggle('cur', b.dataset.pg === k)); plImg.src = p[0]; plCap.textContent = p[1]; plImg.style.animation = 'none'; plImg.offsetWidth; plImg.style.animation = ''; }
-  $$('.plb').forEach(b => b.addEventListener('click', () => { S() && S().ui.whoosh(); setPg(b.dataset.pg); }));
+  const plImg = $('#pl-img');
+  const plbs = [...document.querySelectorAll('.plb')];
+  function setPg(k) {
+    const p = PG[k];
+    plbs.forEach(b => b.classList.toggle('cur', b.dataset.pg === k));
+    plImg.src = p.img; plImg.alt = p.title; plImg.classList.toggle('wide', !!p.wide);
+    $('#pl-meta').textContent = p.meta; $('#pl-title').textContent = p.title; $('#pl-sub').textContent = p.sub; $('#pl-text').textContent = p.text;
+    plImg.style.animation = 'none'; void plImg.offsetWidth; plImg.style.animation = '';
+  }
+  plbs.forEach(b => b.addEventListener('click', () => { S() && S().ui.whoosh(); setPg(b.dataset.pg); }));
   setPg('search');
-
-  /* examples from the books */
-  const EX = {
-    jeem: { img: 'scenes/ui-pg-jeem.webp', wide: 1, title: 'نموذج درس: صوت حرف الجيم', text: 'صفحتان من كتاب الطالب للمستوى الأول.', audio: 'media/ja.mp3' },
-    unitrev: { img: 'scenes/ui-pg-unitrev.webp', title: 'مراجعة الوحدة', text: 'مراجعة الوحدة الثانية من المستوى الأول.' },
-    song: { img: 'scenes/ui-pg-song.webp', title: 'الأغنية الشاملة', text: 'أغنية المزرعة، ومعها مشهد متحرك.', video: 'media/song.mp4' },
-    review: { img: 'scenes/ui-pg-review.webp', wide: 1, title: 'المراجعة العامة', text: 'بعد كل ثلاث وحدات.' },
-    story: { img: 'scenes/ui-pg-story.webp', title: 'القصة المصوّرة', text: 'قصة قصيرة ومشهد متحرك.', video: 'media/story.mp4' },
-    dialogue: { img: 'scenes/ui-pg-dialogue.webp', title: 'النشاط التفاعلي: حوار', text: 'حوار يتبادل فيه الأطفال الأدوار.' },
-    search: { img: 'scenes/ui-pg-search.webp', title: 'البحث في الصورة', text: 'يبحث الطفل في الصورة ويسمّي ما يجده.' },
-    game: { img: 'scenes/ui-pg-game.webp', title: 'اللعبة التعليمية', text: 'لعبة يلعبها الأطفال معًا.' }
-  };
+  plImg.addEventListener('click', () => { const c = plbs.find(b => b.classList.contains('cur')); if (c) openEx(PG[c.dataset.pg]); });
+  const EX = PG;
   const dlg = $('#ex');
   function openEx(e) {
     S() && S().ui.pop();
     const im = $('#ex-img'); im.src = e.img; im.alt = e.title; im.classList.toggle('wide', !!e.wide);
-    $('#ex-title').textContent = e.title; $('#ex-text').textContent = e.text;
+    $('#ex-title').textContent = e.title; $('#ex-text').textContent = [e.meta, e.sub, e.text].filter(Boolean).join(' · ');
     const m = $('#ex-media'); m.replaceChildren();
     const add = (tag, src) => { const v = document.createElement(tag); v.controls = true; v.preload = 'metadata'; if (tag === 'video') v.playsInline = true; v.src = src; m.append(v); v.addEventListener('play', () => S() && S().duck(true)); v.addEventListener('pause', () => S() && S().duck(false)); };
     if (e.video) add('video', e.video); if (e.audio) add('audio', e.audio);
