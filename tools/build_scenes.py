@@ -108,6 +108,18 @@ for name, box in {'camel': (110, 378, 270, 515), 'goat': (125, 490, 183, 562), '
     cut(s, name, box, lift=False, pad=16, sure_fg=ellipse_core(y1 - y0, x1 - x0, .16, .16))
 done(s, lifted=False)
 
+# ---------- slide 63: the eight books ----------
+s = Scene(63)
+for i, box in enumerate([(1196, 220, 1580, 556), (806, 220, 1190, 556), (416, 220, 800, 556), (26, 220, 410, 556)], 1):
+    cut(s, f'books{i}', box, keep=2, pad=10)
+done(s)
+
+# ---------- slide 29: closing ----------
+s = Scene(29)
+x0, y0, x1, y1 = 248, 318, 472, 706
+cut(s, 'parrot', (x0, y0, x1, y1), lift=False, sure_fg=ellipse_core(y1 - y0, x1 - x0, .16, .18, .5, .45))
+done(s, lifted=False)
+
 # ---------- masks for weather, water and stars (alpha only) ----------
 def alpha_part(n, name, box, m, feather=2.0):
     sc = allparts.setdefault(str(n), {'base': None, 'parts': {}})

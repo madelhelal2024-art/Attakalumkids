@@ -108,6 +108,26 @@ window.SCENES = {
     fx: [{ type: 'hint', every: 5 }]
   }
 };
+window.SCENES[3] = { ambience: 'meadow', fx: [{ type: 'leaves', region: [900, 0, 700, 200], n: 6, fall: 900 }, { type: 'butterflies', region: [880, 560, 700, 300], n: 3 }] };
+window.SCENES[63] = {
+  ambience: 'meadow', base: true,
+  sprites: [
+    { part: 'books1', idle: 'float', dur: 5.6, delay: 0, amp: 2, link: 8 },
+    { part: 'books2', idle: 'float', dur: 6.1, delay: -1.5, amp: 2, link: 10 },
+    { part: 'books3', idle: 'float', dur: 5.8, delay: -3, amp: 2, link: 12 },
+    { part: 'books4', idle: 'float', dur: 6.3, delay: -4.4, amp: 2, link: 14 }
+  ],
+  fx: [{ type: 'twinkles', region: [30, 200, 1550, 380], n: 14, color: '#ffffff', front: true }]
+};
+window.SCENES[29] = {
+  ambience: 'island',
+  sprites: [{ part: 'parrot', idle: 'breathe', dur: 3.4, tap: { call: 'parrot', label: 'بَبَّغَاءُ' } }],
+  fx: [
+    { type: 'sun', at: [545, 76], r: 80 },
+    { type: 'gulls', region: [40, 30, 760, 140], n: 2 },
+    { type: 'twinkles', region: [190, 610, 470, 200], n: 16, color: '#ffe27a', front: true }
+  ]
+};
 window.SCENES[46] = Object.assign({}, window.SCENES[20], { partsFrom: 20 });
 /* Soft ambience for the other slides of each world (no moving layers). */
-window.SCENE_AMBIENCE = { 3: 'island', 29: 'island', 55: 'island', 59: 'island', 63: 'meadow', 19: 'meadow', 45: 'meadow', 21: 'meadow', 47: 'meadow' };
+window.SCENE_AMBIENCE = { 55: 'island', 59: 'island', 63: 'meadow', 19: 'meadow', 45: 'meadow', 21: 'meadow', 47: 'meadow' };

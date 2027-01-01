@@ -373,5 +373,60 @@
     ]
    }
   }
+ },
+ "63": {
+  "base": "scenes/s063-base.webp",
+  "parts": {
+   "books1": {
+    "src": "scenes/s063-books1.webp",
+    "box": [
+     1196,
+     220,
+     384,
+     336
+    ]
+   },
+   "books2": {
+    "src": "scenes/s063-books2.webp",
+    "box": [
+     806,
+     220,
+     384,
+     336
+    ]
+   },
+   "books3": {
+    "src": "scenes/s063-books3.webp",
+    "box": [
+     416,
+     220,
+     384,
+     336
+    ]
+   },
+   "books4": {
+    "src": "scenes/s063-books4.webp",
+    "box": [
+     26,
+     220,
+     384,
+     336
+    ]
+   }
+  }
+ },
+ "29": {
+  "base": null,
+  "parts": {
+   "parrot": {
+    "src": "scenes/s029-parrot.webp",
+    "box": [
+     248,
+     318,
+     224,
+     388
+    ]
+   }
+  }
  }
 }

@@ -1,0 +1,33 @@
+"""Cuts icons, pictures and book covers used by the rebuilt HTML slides.
+Run: python3 -I tools/build_ui.py   Output: web-presentation/scenes/ui-*.webp"""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(__file__))
+from scenelib import *
+
+def icon(n, name, box, thr=24, keep=3, bgpt=None):
+    rgb = load(n); x0, y0, x1, y1 = box
+    c = rgb[y0:y1, x0:x1]
+    bg = (c[2, 2] if bgpt is None else rgb[bgpt[1], bgpt[0]]).tolist()
+    m = clean(not_color(c, bg, thr), 1, 1, keep_largest=keep)
+    a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)
+    Image.fromarray(np.dstack([c, (np.clip(a * 1.3, 0, 1) * 255).astype(np.uint8)]), 'RGBA').save(os.path.join(OUT, f'ui-{name}.webp'), 'WEBP', quality=90, method=6)
+
+def crop(n, name, box, q=88):
+    x0, y0, x1, y1 = box
+    Image.fromarray(load(n)[y0:y1, x0:x1]).save(os.path.join(OUT, f'ui-{name}.webp'), 'WEBP', quality=q, method=6)
+
+for name, box in {'lessons': (1262, 162, 1400, 298), 'unitreview': (898, 160, 1036, 300), 'review': (532, 160, 680, 300), 'songs': (172, 162, 316, 300)}.items():
+    icon(2, name, box)
+for name, box in {'story': (1228, 152, 1432, 306), 'dialogue': (898, 162, 1036, 298), 'search': (528, 152, 682, 306), 'game': (168, 162, 316, 300)}.items():
+    icon(62, name, box)
+icon(4, 'booksplant', (92, 22, 204, 144))
+icon(5, 'books', (66, 16, 244, 160))
+for name, box in {'step1': (1300, 350, 1530, 595), 'step2': (990, 350, 1234, 595), 'step3': (690, 380, 922, 626), 'step4': (414, 376, 590, 546), 'step5': (104, 390, 280, 566)}.items():
+    icon(6, name, box, thr=14, keep=2 if name == 'step3' else 4)
+for name, box in {'b-story': (1322, 712, 1424, 794), 'b-activity': (1010, 714, 1104, 804), 'b-search': (690, 714, 790, 798), 'b-reviews': (330, 714, 464, 804)}.items():
+    icon(6, name, box, thr=20, keep=4)
+crop(27, 'video', (50, 221, 618, 541))
+crop(27, 'coloring', (702, 200, 975, 587))
+crop(27, 'reader', (1120, 210, 1450, 563))
+crop(29, 'qr', (1274, 432, 1506, 664), q=95)
+print('ok')
