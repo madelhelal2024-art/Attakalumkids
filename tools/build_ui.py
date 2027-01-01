@@ -42,4 +42,17 @@ crop(8, 'art8', (0, 0, 740, 900))
 crop(10, 'art10', (0, 0, 760, 900))
 crop(12, 'art12', (0, 0, 740, 900))
 crop(14, 'art14', (0, 0, 700, 900))
+crop(17, 'pg-wb', (72, 30, 664, 866))
+crop(18, 'pg-unitrev', (56, 31, 648, 868))
+crop(26, 'pg-unitrev1', (56, 31, 648, 868))
+crop(23, 'pg-anthem', (20, 68, 1082, 810))
+crop(1, 'art1', (0, 0, 560, 900))
+for name, box in {'w-camel': (1320, 520, 1460, 690), 'w-carrot': (1110, 520, 1270, 690), 'w-shovel': (710, 520, 860, 690)}.items():
+    icon(17, name, box)
+# book covers, upscaled for large display
+from PIL import ImageFilter
+for i in range(1, 5):
+    im = Image.open(os.path.join(OUT, f's063-books{i}.webp'))
+    im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.4, percent=90, threshold=2))
+    im.save(os.path.join(OUT, f'ui-cover{i}.webp'), 'WEBP', quality=90, method=6)
 print('ok')

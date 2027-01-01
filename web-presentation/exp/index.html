@@ -26,9 +26,22 @@
   <div class="intro-by">دار بروج للنشر</div>
 </div>
 
+<div id="wbg" aria-hidden="true">
+  <div class="wb wb-island"><div class="sun"></div><div class="intro-cloud c1"></div><div class="intro-cloud c2"></div><div class="intro-cloud c3"></div><div class="sea"><i></i><i></i><i></i></div></div>
+  <div class="wb wb-farm"><div class="sun"></div><div class="intro-cloud c1"></div><div class="intro-cloud c2"></div><div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div><div class="mill"><b></b><span></span></div></div>
+  <div class="wb wb-space"><div class="stars s1"></div><div class="stars s2"></div><div class="planet p1"></div><div class="planet p2"></div><div class="moonland"></div></div>
+  <div class="wb wb-sea"><div class="rays"></div><div class="caustic"></div><div class="reef"></div></div>
+</div>
+<canvas id="fly" aria-hidden="true"></canvas>
+
 <header class="xbar" id="xbar">
   <a class="xbrand" href="#hero" aria-label="البداية"><img src="scenes/s001-logo.webp" alt="التكلّم"></a>
-  <nav class="xdots" aria-label="أقسام الصفحة"></nav>
+  <nav class="xworlds" aria-label="العوالم">
+    <span data-w="island"><img src="scenes/s007-world1.webp" alt=""><b>الجزيرة</b></span>
+    <span data-w="farm"><img src="scenes/s007-world2.webp" alt=""><b>المزرعة</b></span>
+    <span data-w="space"><img src="scenes/s007-world3.webp" alt=""><b>الفضاء</b></span>
+    <span data-w="sea"><img src="scenes/s007-world4.webp" alt=""><b>الأعماق</b></span>
+  </nav>
   <div class="xtools">
     <button id="x-sound" class="xbtn round" type="button" aria-pressed="true" title="الأصوات">🔊</button>
     <a class="xbtn gold" href="https://www.burujbooks.com/ar/pages/at-takallum-kids" target="_blank" rel="noopener noreferrer">اطلب السلسلة</a>
@@ -36,109 +49,134 @@
 </header>
 
 <main id="x">
-  <!-- 1. hero -->
-  <section id="hero" class="xs hero" data-name="البداية" data-amb="island">
-    <div class="intro-sun"></div><div class="intro-cloud c1"></div><div class="intro-cloud c2"></div>
-    <div class="intro-waves" aria-hidden="true"><div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
+  <!-- 1. hero : island -->
+  <section id="hero" class="xs hero" data-name="البداية" data-amb="island" data-world="island">
+    <img class="hero-parrot" src="scenes/s029-parrot.webp" alt="">
     <div class="hero-in">
       <img class="hero-logo rv" style="--i:0" src="scenes/s001-logo.webp" alt="التكلّم، السلسلة الصوتية للأطفال">
-      <p class="hero-line rv" style="--i:1">رحلة من الحرف إلى القراءة، في أربعة عوالم</p>
-      <p class="hero-sub rv" style="--i:2">سلسلة تأسيسية لتعليم العربية للناطقين بغيرها · للأطفال من ٥ إلى ٧ سنوات</p>
-      <div class="hero-worlds">
-        <figure class="rv" style="--i:3"><img src="scenes/s007-world1.webp" alt=""><figcaption>جزيرة الحروف</figcaption></figure>
-        <figure class="rv" style="--i:4"><img src="scenes/s007-world2.webp" alt=""><figcaption>مزرعة الحركات والسكون</figcaption></figure>
-        <figure class="rv" style="--i:5"><img src="scenes/s007-world3.webp" alt=""><figcaption>كوكب المدود</figcaption></figure>
-        <figure class="rv" style="--i:6"><img src="scenes/s007-world4.webp" alt=""><figcaption>كنز القراءة</figcaption></figure>
+      <p class="hero-line rv" style="--i:1"><span>سلسلة تأسيسية لتعليم العربية للناطقين بغيرها</span></p>
+      <p class="hero-age rv" style="--i:2">للأطفال من <b>٥</b> إلى <b>٧</b> سنوات</p>
+      <div class="hero-bubbles rv" style="--i:3"><span>٤ مستويات</span><span>٨ كتب أساسية</span><span>تسجيلات الدروس والأغاني</span><span>فيديوهات ورسوم متحركة</span><span>كتب تلوين وقصص مصوّرة</span></div>
+    </div>
+    <div class="fleet">
+      <figure class="boat rv" style="--i:4;--d:0.0s"><img src="scenes/ui-cover1.webp" alt="كتابا المستوى 1"><figcaption><i>١</i>جزيرة الحروف</figcaption></figure><figure class="boat rv" style="--i:5;--d:0.7s"><img src="scenes/ui-cover2.webp" alt="كتابا المستوى 2"><figcaption><i>٢</i>مزرعة الحركات والسكون</figcaption></figure><figure class="boat rv" style="--i:6;--d:1.4s"><img src="scenes/ui-cover3.webp" alt="كتابا المستوى 3"><figcaption><i>٣</i>كوكب المدود</figcaption></figure><figure class="boat rv" style="--i:7;--d:2.0999999999999996s"><img src="scenes/ui-cover4.webp" alt="كتابا المستوى 4"><figcaption><i>٤</i>كنز القراءة</figcaption></figure>
+    </div>
+    <div class="hero-foot rv" style="--i:9"><a class="xbtn gold big" href="#why">ابدأ الرحلة ↓</a><button class="xbtn big soft" type="button" id="replay">▶ شاهد الفيلم</button></div>
+    <p class="hero-by rv" style="--i:10">تأليف صابر المشرفي، وطارق حامد، ومحمد عادل · دار بروج للنشر</p>
+    <div class="front-waves" aria-hidden="true"><i></i><i></i></div>
+  </section>
+
+  <!-- 2. why : island -->
+  <section id="why" class="xs why" data-name="من الصوت إلى القراءة" data-amb="island" data-world="island">
+    <div class="why-stage">
+      <div class="why-head"><p class="kick rv" style="--i:0">كيف يتعلّم طفل في الخامسة العربية، وهو لا يتحدّثها؟</p><h2 class="rv" style="--i:1">يبدأ من <em>الصوت</em></h2></div>
+      <div class="magic" id="magic">
+        <div class="mk kid"><img src="scenes/ui-step1.webp" alt=""><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+        <button class="mk snd" type="button" data-play="ja"><b>جَـ</b><small>▶ اسمع</small></button>
+        <div class="mk ltr"><b>ج</b></div>
+        <div class="mk pics"><img class="p1" src="scenes/ui-w-camel.webp" alt="جمل"><img class="p2" src="scenes/ui-bell.webp" alt="جرس"><img class="p3" src="scenes/ui-w-carrot.webp" alt="جزر"><img class="p4" src="scenes/ui-w-shovel.webp" alt="جاروف"></div>
+        <div class="mk word"><b>جَرَسٌ</b></div>
+        <div class="mk sent"><b>هَذَا جَرَسٌ</b></div>
+        <svg class="trail" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M40 190 C 200 40, 320 260, 480 150 S 760 40, 880 170 S 1100 240, 1170 120"/></svg>
       </div>
-      <div class="hero-cta rv" style="--i:7"><a class="xbtn gold big" href="#why">اكتشف السلسلة</a><button class="xbtn big soft" type="button" id="replay">▶ شاهد الرحلة</button></div>
-    </div>
-    <a class="scrollcue" href="#why" aria-label="انزل للقسم التالي"><span></span></a>
-  </section>
-
-  <!-- 2. the problem and the answer -->
-  <section id="why" class="xs why" data-name="من الصوت إلى القراءة" data-amb="meadow">
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <div class="why-kid rv" style="--i:0">
-      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
-      <img src="scenes/ui-step1.webp" alt="طفل يستمع بسماعات">
-      <span class="qbubble"><b class="q">؟</b><b class="e">!</b></span>
-    </div>
-    <div class="why-text">
-      <p class="kick rv" style="--i:1">لمعلّم العربية للأطفال</p>
-      <h2 class="rv" style="--i:2">كيف يتعلّم طفل في الخامسة العربية<br>وهو لا يتحدّثها؟</h2>
-      <p class="ans rv" style="--i:3">يبدأ من <mark>الصوت</mark>، ثم يصل إلى القراءة خطوة بخطوة.</p>
-      <ol class="ladder">
-        <li class="rv" style="--i:4"><button type="button" class="rung" data-play="ja"><small>صوت</small><b>جَـ</b><i>▶ اسمع من الدرس</i></button></li>
-        <li class="rv" style="--i:5"><button type="button" class="rung"><small>حرف</small><b>ج</b></button></li>
-        <li class="rv" style="--i:6"><button type="button" class="rung"><small>كلمة</small><b>جَرَسٌ</b><img src="scenes/ui-bell.webp" alt=""></button></li>
-        <li class="rv" style="--i:7"><button type="button" class="rung"><small>جملة</small><b>هَذَا جَرَسٌ</b></button></li>
-      </ol>
-      <p class="method rv" style="--i:8">في «التكلّم» يستمع الطفل أولًا، ثم يلاحظ ويردّد، ثم يميّز، ثم يقرأ ويكتب.</p>
+      <ol class="steps5 rv" style="--i:3"><li><b>١</b>يستمع</li><li><b>٢</b>يلاحظ ويردّد</li><li><b>٣</b>يميّز</li><li><b>٤</b>يقرأ</li><li><b>٥</b>يكتب</li></ol>
     </div>
   </section>
 
-  <!-- 3. the series in numbers -->
-  <section id="numbers" class="xs numbers" data-name="السلسلة في أرقام" data-amb="meadow">
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <header class="xhead"><p class="kick rv" style="--i:0">٤ مستويات في ٨ كتب أساسية</p><h2 class="rv" style="--i:1">السلسلة في أرقام</h2><svg class="brush" viewBox="0 0 520 26" preserveAspectRatio="none"><path d="M6 18 C120 6 300 4 514 12"/></svg></header>
-    <div class="ncards">
-      <button type="button" class="ncard rv" style="--i:2" data-ex="jeem"><img src="scenes/ui-lessons.webp" alt=""><b data-n="127">٠</b><span>درسًا</span><i>شاهد نموذج درس</i></button>
-      <button type="button" class="ncard rv" style="--i:3" data-ex="song"><img src="scenes/ui-songs.webp" alt=""><b data-n="140">٠</b><span>أغنية تعليمية</span><i>شاهد أغنية</i></button>
-      <button type="button" class="ncard rv" style="--i:4" data-ex="review"><img src="scenes/ui-review.webp" alt=""><b data-n="1400" data-plus="1">٠</b><span>نشاط وتدريب</span><i>شاهد المراجعة العامة</i></button>
-      <button type="button" class="ncard rv" style="--i:5" data-ex="story"><img src="scenes/ui-story.webp" alt=""><b data-n="36">٠</b><span>قصة مصوّرة</span><i>شاهد قصة</i></button>
-      <button type="button" class="ncard rv" style="--i:6" data-ex="dialogue"><img src="scenes/ui-dialogue.webp" alt=""><b data-n="36">٠</b><span>حوارًا</span><i>شاهد حوارًا</i></button>
-      <button type="button" class="ncard rv" style="--i:7" data-ex="game"><img src="scenes/ui-game.webp" alt=""><b data-n="16">٠</b><span>لعبة تعليمية</span><i>شاهد لعبة</i></button>
+  <!-- 3. numbers : farm -->
+  <section id="numbers" class="xs numbers" data-name="السلسلة في أرقام" data-amb="farm" data-world="farm">
+    <header class="xhead"><p class="kick rv" style="--i:0">٤ مستويات في ٨ كتب أساسية</p><h2 class="rv" style="--i:1">السلسلة في أرقام</h2></header>
+    <div class="signs">
+      <button type="button" class="sign rv" style="--i:2;--r:-3deg" data-ex="jeem"><span class="rope"></span><img src="scenes/ui-pg-jeem.webp" alt=""><b data-n="127">٠</b><em>درسًا</em></button>
+      <button type="button" class="sign rv" style="--i:3;--r:2deg" data-ex="unitrev"><span class="rope"></span><img src="scenes/ui-pg-unitrev.webp" alt=""><b data-n="36">٠</b><em>مراجعة للوحدات</em></button>
+      <button type="button" class="sign rv" style="--i:4;--r:-2deg" data-ex="review"><span class="rope"></span><img src="scenes/ui-pg-review.webp" alt=""><b data-n="16">٠</b><em>مراجعة عامة</em></button>
+      <button type="button" class="sign rv" style="--i:5;--r:3deg" data-ex="song"><span class="rope"></span><img src="scenes/ui-pg-song.webp" alt=""><b data-n="140">٠</b><em>أغنية تعليمية</em></button>
     </div>
-    <div class="nstrip rv" style="--i:8"><span><b>٣٦</b> مراجعة للوحدات</span><span><b>١٦</b> مراجعة عامة</span><span><b>٣٦</b> لعبة للبحث في الصورة</span><span><b>٢٠</b> قصة للقراءة الموسّعة</span><span><b>٤</b> كتب تلوين</span></div>
-  </section>
-
-  <!-- 4. Harun and Lin -->
-  <section id="friends" class="xs friends" data-name="هارون ولين" data-amb="meadow">
-    <img class="friends-art rv" style="--i:0" src="scenes/ui-kids3.webp" alt="هارون ولين">
-    <div class="friends-text">
-      <p class="kick rv" style="--i:1">شخصيتا السلسلة</p>
-      <h2 class="rv" style="--i:2">هارون ولين يرافقان الطفل في كل درس</h2>
-      <div class="names rv" style="--i:3"><button type="button" class="name"><span>هَـ</span><em>ا</em><span>رُ</span><em>و</em><span>ن</span></button><button type="button" class="name girl"><span>لِـ</span><em>ـيـ</em><span>ـن</span></button></div>
-      <p class="rv" style="--i:4"><b>ثلاثة حروف مدّ في اسمين:</b> نسمع المدّ بالألف والواو في «هَارُون»، والمدّ بالياء في «لِين». وحين ينادي الطفل صديقَيه، يتدرّب على الأصوات الثلاثة.</p>
-      <p class="rv" style="--i:5"><b>اسمان مألوفان في ثقافات مختلفة:</b> يرافقان الطفل في القصص والحوارات، فيتعرّف إليهما، ثم يتبادل الأدوار مع زملائه.</p>
+    <div class="barnrow">
+      <div class="big1400 rv" style="--i:6"><b data-n="1400" data-plus="1">٠</b><span>نشاط وتدريب في كتب الطالب وكتب التدريبات</span><small><i>٩٣٩</i> في كتب الطالب · <i>٥١٥</i> في كتب التدريبات</small></div>
+      <div class="lvbars rv" style="--i:7">
+        <p>الدروس في كل مستوى، ومعها دروس التمهيد</p>
+        <div class="lvb" style="--w:100.0%;--c:var(--w1)"><img src="scenes/ui-cover1.webp" alt=""><span><i></i></span><b>٣٢</b></div><div class="lvb" style="--w:100.0%;--c:var(--w2)"><img src="scenes/ui-cover2.webp" alt=""><span><i></i></span><b>٣٢</b></div><div class="lvb" style="--w:100.0%;--c:var(--w3)"><img src="scenes/ui-cover3.webp" alt=""><span><i></i></span><b>٣٢</b></div><div class="lvb" style="--w:96.875%;--c:var(--w4)"><img src="scenes/ui-cover4.webp" alt=""><span><i></i></span><b>٣١</b></div>
+        <p class="lvnote">لكل مستوى ٩ مراجعات للوحدات، منها مراجعة الوحدة التمهيدية، و٤ مراجعات عامة.</p>
+      </div>
+    </div>
+    <div class="chips rv" style="--i:8">
+      <button type="button" data-ex="story"><b>٣٦</b> قصة مصوّرة</button><button type="button" data-ex="dialogue"><b>٣٦</b> حوارًا</button><button type="button" data-ex="search"><b>٣٦</b> لعبة للبحث في الصورة</button><button type="button" data-ex="game"><b>١٦</b> لعبة تعليمية</button><span><b>٢٠</b> قصة للقراءة الموسّعة</span><span><b>٤</b> كتب تلوين</span>
     </div>
   </section>
 
-  <!-- 5. the four worlds -->
-  <section id="worlds" class="xs worlds" data-name="العوالم الأربعة" data-amb="island">
-    <div class="intro-waves" aria-hidden="true"><div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
-    <header class="xhead"><p class="kick rv" style="--i:0">في كل مستوى وحدة تمهيدية و٨ وحدات تعليمية</p><h2 class="rv" style="--i:1">أربعة عوالم، أربعة مستويات</h2></header>
-    <div class="wmap">
-      <button type="button" class="wtile rv cur" style="--i:2"><img src="scenes/s007-world1.webp" alt="جزيرة الحروف"></button>
-      <button type="button" class="wtile rv" style="--i:3"><img src="scenes/s007-world2.webp" alt="مزرعة الحركات والسكون"></button>
-      <button type="button" class="wtile rv" style="--i:4"><img src="scenes/s007-world3.webp" alt="كوكب المدود"></button>
-      <button type="button" class="wtile rv" style="--i:5"><img src="scenes/s007-world4.webp" alt="كنز القراءة"></button>
+  <!-- 4. friends : farm -->
+  <section id="friends" class="xs friends" data-name="هارون ولين" data-amb="farm" data-world="farm">
+    <div class="fr-art rv" style="--i:0"><img src="scenes/ui-kids3.webp" alt="هارون ولين"><span class="say s1 rv" style="--i:4">أنا هَارُون!</span><span class="say s2 rv" style="--i:5">وأنا لِين!</span></div>
+    <div class="fr-text">
+      <p class="kick rv" style="--i:1">لماذا هارون ولين؟</p>
+      <div class="bignames rv" style="--i:2">
+        <button type="button" class="bn"><span>هَـ</span><em>ـا</em><span>رُ</span><em>و</em><span>ن</span><small>المدّ بالألف والواو</small></button>
+        <button type="button" class="bn girl"><span>لِـ</span><em>ـيـ</em><span>ـن</span><small>المدّ بالياء</small></button>
+      </div>
+      <p class="rv" style="--i:3">حروف المدّ الثلاثة موزّعة على اسمَي الشخصيتين. وحين يتكلّم الطفل بصوت كلٍّ منهما في الحوارات، يتدرّب عليها وهو يلعب.</p>
     </div>
-    <article class="wpanel rv" style="--i:6">
-      <img src="scenes/ui-art8.webp" alt="">
-      <div><span class="lv">المستوى الأول</span><h3>جزيرة الحروف</h3>
-        <ul><li><b>الأصوات والقراءة:</b> يميّز صوت الحرف وينطقه ويربطه بشكله وصورته، ويقرأ كلمات مألوفة في قصص مصوّرة.</li>
-        <li><b>المحادثة:</b> يتبادل التحية ويعرّف بنفسه ويستخدم «هذا» و«هذه».</li>
-        <li><b>الكتابة والأعداد:</b> يكتب الحرف منفردًا وفي أوّل الكلمة، ويقرأ الأعداد من ١ إلى ١٠.</li></ul>
-        <span class="wnext">العالم التالي ←</span></div>
-    </article>
   </section>
 
-  <!-- 6. curriculum -->
-  <section id="path" class="xs path" data-name="المنهج" data-amb="meadow">
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <header class="xhead"><p class="kick rv" style="--i:0">منهج السلسلة الصوتية</p><h2 class="rv" style="--i:1">أربعة مسارات تعليمية متكاملة</h2></header>
-    <div class="xtracks">
-      <div class="xtr th"><span></span><b class="rv" style="--i:2">المستوى الأول</b><b class="rv" style="--i:2">المستوى الثاني</b><b class="rv hl" style="--i:2">المستوى الثالث</b><b class="rv" style="--i:2">المستوى الرابع</b></div>
-      <div class="xtr t1"><b class="rv" style="--i:3">المسار الصوتي</b><span class="rv" style="--i:3">أصوات الحروف</span><span class="rv" style="--i:4">الحركات والسكون</span><span class="rv hl" style="--i:5">المدود</span><span class="rv" style="--i:6">الظواهر الصوتية</span></div>
-      <div class="xtr t2"><b class="rv" style="--i:4">المسار القرائي</b><span class="rv" style="--i:4">الكلمات البصرية</span><span class="rv" style="--i:5">المقاطع والكلمات</span><span class="rv hl" style="--i:6">الكلمات والجمل</span><span class="rv" style="--i:7">الجمل والفقرات</span></div>
-      <div class="xtr t3"><b class="rv" style="--i:5">المسار التواصلي</b><span class="rv" style="--i:5">التعبيرات البسيطة</span><span class="rv" style="--i:6">الحوارات القصيرة</span><span class="rv hl" style="--i:7">المواقف الحياتية</span><span class="rv" style="--i:8">التعبير الشفهي</span></div>
-      <div class="xtr t4"><b class="rv" style="--i:6">المسار الكتابي</b><span class="rv" style="--i:6">الحرف وأول الكلمة</span><span class="rv" style="--i:7">الحرف بالحركات والسكون</span><span class="rv hl" style="--i:8">الحرف في مواضعه</span><span class="rv" style="--i:9">الكلمات والجمل</span></div>
+  <!-- 5. the four worlds : horizontal journey -->
+  <section id="worlds" class="worlds" data-name="العوالم الأربعة" data-amb="island" data-world="island">
+    <div class="wpin">
+      <div class="wtrack">
+        <article class="wp wp-island" data-world="island" data-k="0">
+          <div class="wp-fx"><img class="sp1" src="scenes/s008-palm.webp" alt=""><img class="sp2" src="scenes/s008-boat.webp" alt=""></div>
+          <div class="wp-book"><img class="tile" src="scenes/s007-world1.webp" alt=""><img class="cover" src="scenes/ui-cover1.webp" alt="كتابا جزيرة الحروف"></div>
+          <div class="wp-info">
+            <span class="wlv">المستوى الأول · أصوات الحروف</span>
+            <h3>جزيرة الحروف</h3>
+            <div class="obs"><div class="ob" style="--j:0"><b>الأصوات والقراءة</b><p>يميّز صوت الحرف وينطقه ويربطه بشكله وصورته، ويقرأ كلمات مألوفة في قصص مصوّرة.</p></div><div class="ob" style="--j:1"><b>المحادثة</b><p>يتبادل التحية ويعرّف بنفسه ويستخدم «هذا» و«هذه»، ويسأل عن المكان والملكية ويجيب.</p></div><div class="ob" style="--j:2"><b>الكتابة والأعداد</b><p>يكتب الحرف منفردًا وفي أوّل الكلمة، ويقرأ الأعداد من ١ إلى ١٠ ويكتبها.</p></div></div>
+            <details class="units"><summary>فهرس الوحدات: وحدة تمهيدية و٨ وحدات</summary><ol><li><i>التمهيدية</i>الأعداد والكلمات</li><li><i>الأولى</i>أ، ب، ت، ث</li><li><i>الثانية</i>ج، ح، خ</li><li><i>الثالثة</i>د، ذ، ر، ز</li><li><i>الرابعة</i>س، ش، ص، ض</li><li><i>الخامسة</i>ط، ظ، ع، غ</li><li><i>السادسة</i>ف، ق، ك، ل</li><li><i>السابعة</i>م، ن، هـ</li><li><i>الثامنة</i>و، ي</li></ol></details>
+          </div>
+        </article><article class="wp wp-farm" data-world="farm" data-k="1">
+          <div class="wp-fx"><img class="sp1" src="scenes/s020-cow.webp" alt=""><img class="sp2" src="scenes/s010-hoopoe.webp" alt=""></div>
+          <div class="wp-book"><img class="tile" src="scenes/s007-world2.webp" alt=""><img class="cover" src="scenes/ui-cover2.webp" alt="كتابا مزرعة الحركات والسكون"></div>
+          <div class="wp-info">
+            <span class="wlv">المستوى الثاني · المقاطع والكلمات</span>
+            <h3>مزرعة الحركات والسكون</h3>
+            <div class="obs"><div class="ob" style="--j:0"><b>الأصوات والقراءة</b><p>يميّز الحركات القصيرة والسكون، ويقرأ مقاطع وكلمات بسيطة ويفهم معانيها.</p></div><div class="ob" style="--j:1"><b>المحادثة</b><p>يعرّف بنفسه وبأسرته، ويسأل عن الأشخاص والأشياء ويجيب في حوار قصير.</p></div><div class="ob" style="--j:2"><b>الكتابة والأعداد</b><p>يكتب الحرف المتحرّك في أوّل الكلمة وفي وسطها، ويقرأ الأعداد من ١١ إلى ٢٠ ويكتبها.</p></div></div>
+            <details class="units"><summary>فهرس الوحدات: وحدة تمهيدية و٨ وحدات</summary><ol><li><i>التمهيدية</i>أرقام وكلمات وصور</li><li><i>الأولى</i>الفتحة مع أ إلى س</li><li><i>الثانية</i>الفتحة مع ش إلى ي</li><li><i>الثالثة</i>الضمّة مع أ إلى س</li><li><i>الرابعة</i>الضمّة مع ش إلى ي</li><li><i>الخامسة</i>الكسرة مع أ إلى س</li><li><i>السادسة</i>الكسرة مع ش إلى ي</li><li><i>السابعة</i>السكون مع أ إلى ش</li><li><i>الثامنة</i>السكون مع ص إلى ي</li></ol></details>
+          </div>
+        </article><article class="wp wp-space" data-world="space" data-k="2">
+          <div class="wp-fx"><img class="sp1" src="scenes/s012-astronauts.webp" alt=""><img class="sp2" src="scenes/s012-saturn.webp" alt=""></div>
+          <div class="wp-book"><img class="tile" src="scenes/s007-world3.webp" alt=""><img class="cover" src="scenes/ui-cover3.webp" alt="كتابا كوكب المدود"></div>
+          <div class="wp-info">
+            <span class="wlv">المستوى الثالث · الكلمات والجمل</span>
+            <h3>كوكب المدود</h3>
+            <div class="obs"><div class="ob" style="--j:0"><b>الأصوات والقراءة</b><p>يفرّق بين الحركة القصيرة والمدّ، ويقرأ مقاطع ممدودة وكلمات وجملًا قصيرة ويفهمها.</p></div><div class="ob" style="--j:1"><b>المحادثة</b><p>يسأل عن العمر ويجيب، ويتبادل أدوار البيع والشراء، ويسأل عن أسعار الأشياء وأماكنها.</p></div><div class="ob" style="--j:2"><b>الكتابة والأعداد</b><p>يكتب الحرف في مواضعه المختلفة، ويقرأ ألفاظ العقود والمئة ويكتب الأعداد التي تدلّ عليها.</p></div></div>
+            <details class="units"><summary>فهرس الوحدات: وحدة تمهيدية و٨ وحدات</summary><ol><li><i>التمهيدية</i>أرقام وكلمات وصور</li><li><i>الأولى</i>أ، ب، ت، ث</li><li><i>الثانية</i>ج، ح، خ</li><li><i>الثالثة</i>د، ذ، ر، ز</li><li><i>الرابعة</i>س، ش، ص، ض</li><li><i>الخامسة</i>ط، ظ، ع، غ</li><li><i>السادسة</i>ف، ق، ك، ل</li><li><i>السابعة</i>م، ن، هـ</li><li><i>الثامنة</i>و، ي</li></ol></details>
+          </div>
+        </article><article class="wp wp-sea" data-world="sea" data-k="3">
+          <div class="wp-fx"><img class="sp1" src="scenes/s014-divers.webp" alt=""><img class="sp2" src="scenes/s014-chest.webp" alt=""></div>
+          <div class="wp-book"><img class="tile" src="scenes/s007-world4.webp" alt=""><img class="cover" src="scenes/ui-cover4.webp" alt="كتابا كنز القراءة"></div>
+          <div class="wp-info">
+            <span class="wlv">المستوى الرابع · الجمل والفقرات</span>
+            <h3>كنز القراءة</h3>
+            <div class="obs"><div class="ob" style="--j:0"><b>الأصوات والقراءة</b><p>يميّز الأصوات المتقاربة ويحلّل الكلمات إلى مقاطع، ويقرأ جملًا وفقرات قصيرة ويفهم مضمونها.</p></div><div class="ob" style="--j:1"><b>المحادثة والأعداد</b><p>يتحدّث عن يومه في البيت والمدرسة ويسأل زملاءه، ويستخدم الأعداد الترتيبية من الأوّل إلى العاشر.</p></div><div class="ob" style="--j:2"><b>الكتابة</b><p>يفرّق بين التاء المربوطة والتاء المفتوحة والهاء، وينتقل من كتابة الكلمات إلى تأليف جمل بسيطة.</p></div></div>
+            <details class="units"><summary>فهرس الوحدات: وحدة تمهيدية و٨ وحدات</summary><ol><li><i>التمهيدية</i>الأعداد الترتيبية والفصول</li><li><i>الأولى</i>التنوين</li><li><i>الثانية</i>الشدّة</li><li><i>الثالثة</i>اللام الشمسية والقمرية</li><li><i>الرابعة</i>التاء المربوطة والهاء والتاء المفتوحة</li><li><i>الخامسة</i>الثنائيات الصوتية (١)</li><li><i>السادسة</i>الثنائيات الصوتية (٢)</li><li><i>السابعة</i>المقاطع الصوتية</li><li><i>الثامنة</i>أنا أقرأ وأكتب</li></ol></details>
+          </div>
+        </article>
+      </div>
+      <div class="wnav"><span data-k="0"><img src="scenes/s007-world1.webp" alt=""></span><span data-k="1"><img src="scenes/s007-world2.webp" alt=""></span><span data-k="2"><img src="scenes/s007-world3.webp" alt=""></span><span data-k="3"><img src="scenes/s007-world4.webp" alt=""></span></div>
+    </div>
+  </section>
+
+  <!-- 6. curriculum : space -->
+  <section id="path" class="xs path" data-name="المنهج" data-amb="space" data-world="space">
+    <header class="xhead"><p class="kick rv" style="--i:0">منهج السلسلة الصوتية</p><h2 class="rv" style="--i:1">أربعة مسارات، تتدرّج من الحرف إلى الفقرة</h2>
+      <div class="ptabs rv" style="--i:2"><button type="button" class="cur" data-t="tracks">المسارات الأربعة</button><button type="button" data-t="skills">المهارات اللغوية الأربع</button></div></header>
+    <div class="orbit">
+      <div class="ocols"><div class="ocol rv" style="--i:3;--c:var(--w1)"><img src="scenes/ui-cover1.webp" alt=""><b>المستوى الأول</b><small>جزيرة الحروف</small></div><div class="ocol rv" style="--i:4;--c:var(--w2)"><img src="scenes/ui-cover2.webp" alt=""><b>المستوى الثاني</b><small>مزرعة الحركات والسكون</small></div><div class="ocol rv" style="--i:5;--c:var(--w3)"><img src="scenes/ui-cover3.webp" alt=""><b>المستوى الثالث</b><small>كوكب المدود</small></div><div class="ocol rv" style="--i:6;--c:var(--w4)"><img src="scenes/ui-cover4.webp" alt=""><b>المستوى الرابع</b><small>كنز القراءة</small></div></div>
+      <div class="ogrid" data-t="tracks"><div class="orow" style="--r:0"><b>المسار الصوتي</b><span style="--c:var(--w1);--j:0">أصوات الحروف</span><span style="--c:var(--w2);--j:1">الحركات والسكون</span><span style="--c:var(--w3);--j:2">المدود</span><span style="--c:var(--w4);--j:3">الظواهر الصوتية</span></div><div class="orow" style="--r:1"><b>المسار القرائي</b><span style="--c:var(--w1);--j:0">الكلمات البصرية</span><span style="--c:var(--w2);--j:1">المقاطع والكلمات</span><span style="--c:var(--w3);--j:2">الكلمات والجمل</span><span style="--c:var(--w4);--j:3">الجمل والفقرات</span></div><div class="orow" style="--r:2"><b>المسار التواصلي</b><span style="--c:var(--w1);--j:0">التعبيرات البسيطة</span><span style="--c:var(--w2);--j:1">الحوارات القصيرة</span><span style="--c:var(--w3);--j:2">المواقف الحياتية</span><span style="--c:var(--w4);--j:3">التعبير الشفهي</span></div><div class="orow" style="--r:3"><b>المسار الكتابي</b><span style="--c:var(--w1);--j:0">الحرف وأول الكلمة</span><span style="--c:var(--w2);--j:1">الحرف بالحركات والسكون</span><span style="--c:var(--w3);--j:2">الحرف في مواضعه</span><span style="--c:var(--w4);--j:3">الكلمات والجمل</span></div></div>
+      <div class="ogrid" data-t="skills" hidden><div class="orow" style="--r:0"><b>الاستماع</b><span style="--c:var(--w1);--j:0">أصوات الحروف</span><span style="--c:var(--w2);--j:1">الحركات والسكون</span><span style="--c:var(--w3);--j:2">الحركات والمدود</span><span style="--c:var(--w4);--j:3">الأصوات المتقاربة</span></div><div class="orow" style="--r:1"><b>المحادثة</b><span style="--c:var(--w1);--j:0">التحية والتعارف</span><span style="--c:var(--w2);--j:1">حوارات قصيرة</span><span style="--c:var(--w3);--j:2">البيع والشراء</span><span style="--c:var(--w4);--j:3">مواقف الحياة اليومية</span></div><div class="orow" style="--r:2"><b>القراءة</b><span style="--c:var(--w1);--j:0">كلمات بصرية</span><span style="--c:var(--w2);--j:1">المقاطع والكلمات</span><span style="--c:var(--w3);--j:2">الكلمات والجمل</span><span style="--c:var(--w4);--j:3">الجمل والفقرات</span></div><div class="orow" style="--r:3"><b>الكتابة</b><span style="--c:var(--w1);--j:0">الحرف منفردًا وفي البداية</span><span style="--c:var(--w2);--j:1">الحرف مع ضبطه</span><span style="--c:var(--w3);--j:2">الحرف في مواضعه</span><span style="--c:var(--w4);--j:3">الكلمات والجمل</span></div></div>
     </div>
   </section>
 
   <!-- 7. try a lesson -->
-  <section id="lesson" class="xs lesson" data-name="جرّب درسًا" data-amb="meadow">
+  <section id="lesson" class="xs lesson solidbg" data-name="جرّب درسًا" data-amb="island" data-world="island">
     <div class="blob b2"></div>
     <header class="xhead"><p class="kick rv" style="--i:0">كتاب الطالب، المستوى الأول</p><h2 class="rv" style="--i:1">جرّب درس حرف الجيم بنفسك</h2></header>
     <div class="lwrap">
@@ -153,55 +191,47 @@
     </div>
   </section>
 
-  <!-- 8. reviews and games -->
-  <section id="play" class="xs play" data-name="المراجعات والألعاب" data-amb="farm">
-    <div class="blob b1"></div>
+
+  <!-- 8. activities : space -->
+  <section id="play" class="xs play" data-name="المراجعات والألعاب" data-amb="space" data-world="space">
     <header class="xhead"><p class="kick rv" style="--i:0">بعد كل وحدة مراجعة، وبعد كل ثلاث وحدات مراجعة عامة</p><h2 class="rv" style="--i:1">يتعلّم الطفل وهو يلعب</h2></header>
-    <div class="pwrap">
-      <div class="pcards">
-        <button type="button" class="pcard rv" style="--i:2"><img src="scenes/ui-pg-story.webp" alt=""><b>القصة المصوّرة</b></button>
-        <button type="button" class="pcard rv" style="--i:3"><img src="scenes/ui-pg-dialogue.webp" alt=""><b>النشاط التفاعلي</b></button>
-        <button type="button" class="pcard rv cur" style="--i:4"><img src="scenes/ui-pg-search.webp" alt=""><b>البحث في الصورة</b></button>
-        <button type="button" class="pcard rv" style="--i:5"><img src="scenes/ui-pg-game.webp" alt=""><b>اللعبة التعليمية</b></button>
-      </div>
-      <figure class="pfeature rv" style="--i:4"><img src="scenes/ui-pg-song.webp" alt="صفحة المزرعة"><span class="tapring" style="left:29%;top:47%"></span><span class="bub" style="left:29%;top:40%">بَقَرَةٌ</span><figcaption>اضغط على أي حيوان لتسمع صوته وترى اسمه</figcaption></figure>
+    <div class="pl">
+      <div class="plbtns"><button type="button" class="plb rv" style="--i:2" data-pg="unitrev1"><b>مراجعة الوحدة</b><small>التدريبات التطبيقية بعد كل وحدة</small></button><button type="button" class="plb rv" style="--i:3" data-pg="story"><b>القصة المصوّرة</b><small>قصة قصيرة ومشهد متحرك</small></button><button type="button" class="plb rv" style="--i:4" data-pg="dialogue"><b>النشاط التفاعلي</b><small>حوار يتبادل فيه الأطفال الأدوار</small></button><button type="button" class="plb rv cur" style="--i:5" data-pg="search"><b>البحث في الصورة</b><small>يبحث الطفل عن الأشياء ويسمّيها</small></button><button type="button" class="plb rv" style="--i:6" data-pg="review"><b>المراجعة العامة</b><small>بعد كل ثلاث وحدات</small></button><button type="button" class="plb rv" style="--i:7" data-pg="song"><b>الأغنية الشاملة</b><small>أغنية المزرعة ومشهدها المتحرك</small></button><button type="button" class="plb rv" style="--i:8" data-pg="game"><b>اللعبة التعليمية</b><small>لعبة يلعبها الأطفال معًا</small></button><button type="button" class="plb rv" style="--i:9" data-pg="anthem"><b>أنشودة الحروف</b><small>خاتمة كتاب الطالب الأول</small></button></div>
+      <figure class="plpage rv" style="--i:3"><img id="pl-img" src="scenes/ui-pg-search.webp" alt=""><figcaption id="pl-cap"></figcaption></figure>
     </div>
   </section>
 
-  <!-- 9. the books -->
-  <section id="books" class="xs books" data-name="الكتب والمواد" data-amb="meadow">
-    <header class="xhead"><p class="kick rv" style="--i:0">لكل مستوى كتاب طالب وكتاب تدريبات</p><h2 class="rv" style="--i:1">ثمانية كتب، وقصص، وكتب تلوين، وفيديوهات</h2></header>
-    <div class="shelf">
-      <figure class="book rv" style="--i:2"><img src="scenes/s063-books1.webp" alt=""><figcaption><span class="bk1">المستوى الأول</span>جزيرة الحروف</figcaption></figure>
-      <figure class="book rv up" style="--i:3"><img src="scenes/s063-books2.webp" alt=""><figcaption><span class="bk2">المستوى الثاني</span>مزرعة الحركات والسكون</figcaption></figure>
-      <figure class="book rv" style="--i:4"><img src="scenes/s063-books3.webp" alt=""><figcaption><span class="bk3">المستوى الثالث</span>كوكب المدود</figcaption></figure>
-      <figure class="book rv" style="--i:5"><img src="scenes/s063-books4.webp" alt=""><figcaption><span class="bk4">المستوى الرابع</span>كنز القراءة</figcaption></figure>
+  <!-- 9. books : sea -->
+  <section id="books" class="xs books" data-name="الكتب والمواد" data-amb="sea" data-world="sea">
+    <header class="xhead"><p class="kick rv" style="--i:0">لكل مستوى كتاب طالب وكتاب تدريبات</p><h2 class="rv" style="--i:1">كنز من الكتب والمواد المصاحبة</h2></header>
+    <div class="treasure rv" style="--i:2"><div class="glow"></div><img class="chest" src="scenes/s014-chest.webp" alt=""><figure class="tb" style="--k:0"><img src="scenes/ui-cover1.webp" alt=""><figcaption><i>المستوى الأول</i>جزيرة الحروف</figcaption></figure><figure class="tb" style="--k:1"><img src="scenes/ui-cover2.webp" alt=""><figcaption><i>المستوى الثاني</i>مزرعة الحركات والسكون</figcaption></figure><figure class="tb" style="--k:2"><img src="scenes/ui-cover3.webp" alt=""><figcaption><i>المستوى الثالث</i>كوكب المدود</figcaption></figure><figure class="tb" style="--k:3"><img src="scenes/ui-cover4.webp" alt=""><figcaption><i>المستوى الرابع</i>كنز القراءة</figcaption></figure></div>
+    <div class="mats">
+      <div class="mat rv" style="--i:3"><img src="scenes/ui-reader.webp" alt=""><b>٢٠ قصة مصوّرة</b><small>خمس قصص لكل مستوى</small></div>
+      <div class="mat rv" style="--i:4"><img src="scenes/ui-coloring.webp" alt=""><b>٤ كتب تلوين</b><small>كتاب لكل مستوى</small></div>
+      <div class="mat rv wide" style="--i:5"><img src="scenes/ui-video.webp" alt=""><b>تسجيلات وفيديوهات</b><small>للدروس والقصص والأغاني</small></div>
     </div>
-    <div class="extras">
-      <div class="extra rv" style="--i:6"><img src="scenes/ui-reader.webp" alt=""><b>٢٠ قصة مصوّرة</b><small>خمس قصص لكل مستوى</small></div>
-      <div class="extra rv" style="--i:7"><img src="scenes/ui-coloring.webp" alt=""><b>٤ كتب تلوين</b><small>كتاب لكل مستوى</small></div>
-      <div class="extra wide rv" style="--i:8"><img src="scenes/ui-video.webp" alt=""><b>تسجيلات وفيديوهات</b><small>للدروس والقصص والأغاني</small></div>
-    </div>
+    <p class="matnote rv" style="--i:6">مواد للاستخدام داخل الصف وفي البيت.</p>
   </section>
 
-  <!-- 10. teaching hours -->
-  <section id="hours" class="xs hours" data-name="خطة الحصص" data-amb="meadow">
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <header class="xhead"><p class="kick rv" style="--i:0">مدة الحصة ٤٠ دقيقة</p><h2 class="rv" style="--i:1">تدخل جدولك بسهولة</h2></header>
-    <div class="hcards">
-      <div class="hcard rv" style="--i:2"><h3>المدارس</h3><b>من ٥٠ إلى ٦٠</b><span>ساعة للمستوى الأول</span><small>من ٧٥ إلى ٩٠ حصة</small></div>
-      <div class="hcard rv" style="--i:3"><h3>المراكز</h3><b>من ٤٠ إلى ٥٠</b><span>ساعة للمستوى الأول</span><small>٦٠ حصة و١٥ إضافية اختياريّة</small></div>
+  <!-- 10. hours : sea -->
+  <section id="hours" class="xs hours" data-name="خطة الحصص" data-amb="sea" data-world="sea">
+    <img class="divers" src="scenes/s014-divers.webp" alt="">
+    <header class="xhead"><p class="kick rv" style="--i:0">الساعات التدريسية للمستوى الأول</p><h2 class="rv" style="--i:1">تدخل جدولك بسهولة</h2></header>
+    <div class="clockrow">
+      <div class="clock rv" style="--i:2"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bgc"/><circle cx="60" cy="60" r="52" class="fgc"/></svg><b>٤٠</b><span>دقيقة للحصة</span></div>
+      <div class="hbub rv" style="--i:3"><h3>المدارس</h3><b>٥٠ – ٦٠</b><span>ساعة</span><small>من ٧٥ إلى ٩٠ حصة</small></div>
+      <div class="hbub rv" style="--i:4"><h3>المراكز</h3><b>٤٠ – ٥٠</b><span>ساعة</span><small>٦٠ حصة أساسية، ويمكن إضافة ١٥ حصة للتثبيت</small></div>
     </div>
-    <h3 class="hsub rv" style="--i:4">توزيع حصص الدرس حسب الطالب</h3>
+    <h3 class="hsub rv" style="--i:5">توزيع حصص الدرس حسب الطالب</h3>
     <div class="hplans">
-      <div class="hplan rv" style="--i:5"><span class="dots"><i></i></span><b>حصة واحدة للمتقدّم</b><small>شرح في الصف وتدريبات منزلية</small></div>
-      <div class="hplan rv" style="--i:6"><span class="dots"><i></i><i></i></span><b>حصتان للمسار العادي</b><small>حصة للشرح وأخرى للتدريب</small></div>
-      <div class="hplan rv" style="--i:7"><span class="dots"><i></i><i></i><i></i></span><b>ثلاث حصص للمسار القياسي</b><small>حصة إضافية للمراجعة والتطبيق</small></div>
+      <div class="hplan rv" style="--i:6"><span class="dots"><i></i></span><b>حصة واحدة للمتقدّم</b><small>شرح في الصف وتدريبات منزلية</small></div>
+      <div class="hplan rv" style="--i:7"><span class="dots"><i></i><i></i></span><b>حصتان للمسار العادي</b><small>حصة للشرح وأخرى للتدريب</small></div>
+      <div class="hplan rv" style="--i:8"><span class="dots"><i></i><i></i><i></i></span><b>ثلاث حصص للمسار القياسي</b><small>حصة إضافية للمراجعة والتطبيق</small></div>
     </div>
   </section>
 
   <!-- 11. order -->
-  <section id="order" class="xs order" data-name="اطلب السلسلة" data-amb="island">
+  <section id="order" class="xs order solidbg" data-name="اطلب السلسلة" data-amb="island" data-world="island">
     <img class="order-art rv" style="--i:0" src="scenes/ui-art29.webp" alt="هارون ولين والببغاء">
     <div class="order-in">
       <img class="order-logo rv" style="--i:1" src="scenes/s001-logo.webp" alt="التكلّم">
