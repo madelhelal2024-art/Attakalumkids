@@ -5,9 +5,24 @@
 <meta name="theme-color" content="#0c303b">
 <title>التكلّم | العرض التفاعلي</title>
 <link rel="stylesheet" href="style.css">
-<script src="deck.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="motion.css">
+<link rel="preload" as="image" href="scenes/s001-logo.webp">
+<script src="deck.js" defer></script><script src="sound.js" defer></script><script src="scenes.js" defer></script><script src="motion.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
+<div id="intro" class="intro" role="dialog" aria-label="بداية العرض">
+  <div class="intro-sun"></div><div class="intro-cloud c1"></div><div class="intro-cloud c2"></div><div class="intro-cloud c3"></div>
+  <div class="intro-gull g1"><svg viewBox="0 0 34 14"><path d="M0 7 Q8 0 17 7 Q26 0 34 7"/></svg></div><div class="intro-gull g2"><svg viewBox="0 0 34 14"><path d="M0 7 Q8 0 17 7 Q26 0 34 7"/></svg></div>
+  <div class="intro-waves" aria-hidden="true"><div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
+  <div class="intro-inner">
+    <img class="intro-logo" src="scenes/s001-logo.webp" alt="التكلّم، السلسلة الصوتية للأطفال">
+    <p class="intro-sub">سلسلة تأسيسية لتعليم العربية للناطقين بغيرها · للأطفال من ٥ إلى ٧ سنوات</p>
+    <div class="intro-worlds" aria-hidden="true"><img src="scenes/s007-world1.webp" alt=""><img src="scenes/s007-world2.webp" alt=""><img src="scenes/s007-world3.webp" alt=""><img src="scenes/s007-world4.webp" alt=""></div>
+    <button id="intro-start" class="intro-start" type="button">ابدأ الرحلة</button>
+    <span class="intro-hint">يعمل الصوت بعد الضغط · الأسهم للتنقّل · F لملء الشاشة</span>
+  </div>
+  <div class="intro-by">دار بروج للنشر</div>
+</div>
 <div id="shell">
 <header class="topbar">
   <button class="brand" id="home" aria-label="الصفحة الأولى"><span class="mark">ت</span><span><strong>التكلّم</strong><small>السلسلة الصوتية للأطفال</small></span></button>
@@ -24,7 +39,7 @@
     <div class="controls">
       <div class="nav-buttons"><button id="prev" class="nav-button" aria-label="الشريحة السابقة"><span aria-hidden="true">→</span><span>السابق</span></button><button id="return" class="nav-button light" aria-label="العودة إلى آخر شريحة"><span aria-hidden="true">↶</span><span>رجوع</span></button><button id="next" class="nav-button primary" aria-label="الشريحة التالية"><span>التالي</span><span aria-hidden="true">←</span></button></div>
       <div class="progress"><span id="page-counter"></span><div class="track"><div id="bar"></div></div></div>
-      <div class="additional"><button id="show-targets" class="tool" aria-pressed="false" title="إبراز مناطق الضغط"><span aria-hidden="true">◎</span><span>مناطق الضغط</span></button><button id="zoom-page" class="tool" title="تكبير الشريحة"><span aria-hidden="true">＋</span><span>تكبير</span></button><button id="notes-btn" class="tool" aria-expanded="false" title="ملاحظات العرض"><span aria-hidden="true">☰</span><span>ملاحظات</span></button></div>
+      <div class="additional"><button id="sound-btn" class="tool sound" aria-pressed="true" title="الأصوات"><span aria-hidden="true">🔊</span><span>الصوت</span></button><button id="show-targets" class="tool" aria-pressed="false" title="إبراز مناطق الضغط"><span aria-hidden="true">◎</span><span>مناطق الضغط</span></button><button id="zoom-page" class="tool" title="تكبير الشريحة"><span aria-hidden="true">＋</span><span>تكبير</span></button><button id="notes-btn" class="tool" aria-expanded="false" title="ملاحظات العرض"><span aria-hidden="true">☰</span><span>ملاحظات</span></button></div>
     </div>
     <div id="audio-panel" hidden><div class="audio-label"><strong id="audio-title"></strong><span id="audio-message" role="status"></span></div><audio id="audio" controls preload="none"></audio><button id="stop-audio" class="tool" aria-label="إغلاق الصوت">✕</button></div>
  </section>

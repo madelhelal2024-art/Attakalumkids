@@ -1,0 +1,377 @@
+{
+ "1": {
+  "base": null,
+  "parts": {
+   "parrot": {
+    "src": "scenes/s001-parrot.webp",
+    "box": [
+     222,
+     372,
+     170,
+     296
+    ]
+   },
+   "sky": {
+    "src": "scenes/s001-sky.webp",
+    "box": [
+     0,
+     0,
+     620,
+     330
+    ]
+   },
+   "water": {
+    "src": "scenes/s001-water.webp",
+    "box": [
+     0,
+     385,
+     615,
+     163
+    ]
+   },
+   "logo": {
+    "src": "scenes/s001-logo.webp",
+    "box": [
+     955,
+     38,
+     450,
+     240
+    ]
+   }
+  }
+ },
+ "7": {
+  "base": "scenes/s007-base.webp",
+  "parts": {
+   "world1": {
+    "src": "scenes/s007-world1.webp",
+    "box": [
+     798,
+     212,
+     233,
+     266
+    ]
+   },
+   "world2": {
+    "src": "scenes/s007-world2.webp",
+    "box": [
+     556,
+     318,
+     246,
+     277
+    ]
+   },
+   "world3": {
+    "src": "scenes/s007-world3.webp",
+    "box": [
+     314,
+     246,
+     246,
+     266
+    ]
+   },
+   "world4": {
+    "src": "scenes/s007-world4.webp",
+    "box": [
+     56,
+     310,
+     254,
+     276
+    ]
+   }
+  }
+ },
+ "8": {
+  "base": "scenes/s008-base.webp",
+  "parts": {
+   "palm": {
+    "src": "scenes/s008-palm.webp",
+    "box": [
+     95,
+     95,
+     325,
+     177
+    ]
+   },
+   "boat": {
+    "src": "scenes/s008-boat.webp",
+    "box": [
+     572,
+     462,
+     68,
+     94
+    ]
+   },
+   "jeem": {
+    "src": "scenes/s008-jeem.webp",
+    "box": [
+     100,
+     590,
+     125,
+     150
+    ]
+   },
+   "baa": {
+    "src": "scenes/s008-baa.webp",
+    "box": [
+     300,
+     690,
+     155,
+     125
+    ]
+   },
+   "alif": {
+    "src": "scenes/s008-alif.webp",
+    "box": [
+     580,
+     570,
+     95,
+     170
+    ]
+   },
+   "star": {
+    "src": "scenes/s008-star.webp",
+    "box": [
+     498,
+     732,
+     104,
+     96
+    ]
+   },
+   "sky": {
+    "src": "scenes/s008-sky.webp",
+    "box": [
+     0,
+     0,
+     760,
+     330
+    ]
+   },
+   "water": {
+    "src": "scenes/s008-water.webp",
+    "box": [
+     488,
+     452,
+     257,
+     142
+    ]
+   }
+  }
+ },
+ "10": {
+  "base": "scenes/s010-base.webp",
+  "parts": {
+   "bluebird": {
+    "src": "scenes/s010-bluebird.webp",
+    "box": [
+     478,
+     250,
+     136,
+     102
+    ]
+   },
+   "yellowbird": {
+    "src": "scenes/s010-yellowbird.webp",
+    "box": [
+     614,
+     234,
+     96,
+     96
+    ]
+   },
+   "hoopoe": {
+    "src": "scenes/s010-hoopoe.webp",
+    "box": [
+     468,
+     18,
+     154,
+     210
+    ]
+   },
+   "bull": {
+    "src": "scenes/s010-bull.webp",
+    "box": [
+     560,
+     355,
+     188,
+     205
+    ]
+   },
+   "redbird": {
+    "src": "scenes/s010-redbird.webp",
+    "box": [
+     704,
+     522,
+     120,
+     100
+    ]
+   },
+   "monkey": {
+    "src": "scenes/s010-monkey.webp",
+    "box": [
+     0,
+     125,
+     280,
+     315
+    ]
+   },
+   "mill": {
+    "hub": [
+     800,
+     396
+    ],
+    "r": 72
+   },
+   "sky": {
+    "src": "scenes/s010-sky.webp",
+    "box": [
+     330,
+     0,
+     430,
+     380
+    ]
+   }
+  }
+ },
+ "12": {
+  "base": "scenes/s012-base.webp",
+  "parts": {
+   "astronauts": {
+    "src": "scenes/s012-astronauts.webp",
+    "box": [
+     120,
+     180,
+     510,
+     480
+    ]
+   },
+   "saturn": {
+    "src": "scenes/s012-saturn.webp",
+    "box": [
+     596,
+     96,
+     134,
+     100
+    ]
+   }
+  }
+ },
+ "14": {
+  "base": "scenes/s014-base.webp",
+  "parts": {
+   "divers": {
+    "src": "scenes/s014-divers.webp",
+    "box": [
+     30,
+     135,
+     646,
+     450
+    ]
+   },
+   "chest": {
+    "src": "scenes/s014-chest.webp",
+    "box": [
+     345,
+     605,
+     251,
+     155
+    ]
+   }
+  }
+ },
+ "20": {
+  "base": null,
+  "parts": {
+   "camel": {
+    "src": "scenes/s020-camel.webp",
+    "box": [
+     110,
+     378,
+     160,
+     137
+    ]
+   },
+   "goat": {
+    "src": "scenes/s020-goat.webp",
+    "box": [
+     125,
+     490,
+     58,
+     72
+    ]
+   },
+   "duck": {
+    "src": "scenes/s020-duck.webp",
+    "box": [
+     165,
+     525,
+     50,
+     70
+    ]
+   },
+   "sheep": {
+    "src": "scenes/s020-sheep.webp",
+    "box": [
+     150,
+     558,
+     112,
+     110
+    ]
+   },
+   "ladybug": {
+    "src": "scenes/s020-ladybug.webp",
+    "box": [
+     145,
+     632,
+     77,
+     76
+    ]
+   },
+   "rabbit": {
+    "src": "scenes/s020-rabbit.webp",
+    "box": [
+     518,
+     578,
+     78,
+     144
+    ]
+   },
+   "cow": {
+    "src": "scenes/s020-cow.webp",
+    "box": [
+     511,
+     403,
+     97,
+     123
+    ]
+   },
+   "bull": {
+    "src": "scenes/s020-bull.webp",
+    "box": [
+     476,
+     350,
+     73,
+     72
+    ]
+   },
+   "cat": {
+    "src": "scenes/s020-cat.webp",
+    "box": [
+     403,
+     386,
+     55,
+     44
+    ]
+   },
+   "parrot": {
+    "src": "scenes/s020-parrot.webp",
+    "box": [
+     225,
+     58,
+     77,
+     84
+    ]
+   }
+  }
+ }
+}
