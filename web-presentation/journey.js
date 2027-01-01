@@ -75,13 +75,14 @@ window.Journey = (() => {
   }
   const WIPES = [cloudWipe, starWipe, waterWipe, lightWipe];
 
+  let cta = 'ادخل العرض';
   async function finale() {
     const f = el('div', 'j-finale', `<div class="intro-sun"></div><div class="intro-cloud c1"></div><div class="intro-cloud c2"></div>
       <div class="intro-waves" aria-hidden="true"><div class="w w1"></div><div class="w w2"></div><div class="w w3"></div></div>
       <img class="f-logo" src="scenes/s001-logo.webp" alt="التكلّم، السلسلة الصوتية للأطفال">
       <p class="f-line">رحلة من الحرف إلى القراءة، في أربعة عوالم</p>
       <div class="f-worlds">${[1, 2, 3, 4].map(k => `<img src="scenes/s007-world${k}.webp" alt="" style="--k:${k}">`).join('')}</div>
-      <button type="button" class="intro-start f-go">ادخل العرض</button>`);
+      <button type="button" class="intro-start f-go">${cta}</button>`);
     root.querySelector('.j-layers').append(f);
     Motion.unmount(); window.Sound && Sound.ambience('island');
     f.querySelector('.f-go').addEventListener('click', () => finish());
@@ -114,9 +115,9 @@ window.Journey = (() => {
   }
   function keys(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); finish(); } }
 
-  function play(done) {
+  function play(done, opts = {}) {
     if (root || reduce.matches || !window.Motion) { done && done(); return; }
-    onEnd = done; skipFlag = false;
+    onEnd = done; skipFlag = false; cta = opts.cta || 'ادخل العرض';
     root = el('div', 'journey', `<div class="j-layers"></div><div class="j-fx"></div><div class="j-vignette"></div>
       <div class="j-bars"><i></i><i></i></div>
       <button type="button" class="j-skip">تخطّي الرحلة ←</button>`);
